@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+        <table class="table table-bordered table-dark">
+    <thead>
+    <tr>
+      <th scope="col">id</th>
+      <th scope="col">titulo</th>
+      <th scope="col">descricao</th>
+      <th scope="col">status</th>
+      <th scope="col">data_limite</th>
+    </tr>
+    </thead>
+    <tbody>
+        {% for i in tarefas %}
+        <tr>
+            <td>{{ i.id }}</td>
+            <td>{{ i.titulo }}</td>
+            <td>{{ i.descricao}}</td>
+            <td>{{ i.concluida}}</td>
+           <td>{{ i.data_limite }}</td>
+        
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock  %}
