@@ -1,28 +1,80 @@
 {% extends "base.html" %}
 
 {% block content %}
+<div class="card shadow-sm mt-4">
+    <div class="card-header d-flex justify-content-between align-items-center bg-white">
+        <h4 class="mb-0 text-primary">
+            <i class="fas fa-list-ul"></i> Lista de Tarefas
+        </h4>
+        <a href="#" class="btn btn-success btn-sm">
+            <i class="fas fa-plus"></i> Nova Tarefa
+        </a>
+    </div>
+    
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0">
+            <thead class="thead-dark">
+                <tr>
+                    <th scope="col" class="text-center">#</th>
+                    <th scope="col">Título</th>
+                    <th scope="col">Descrição</th>
+                    <th scope="col" class="text-center">Status</th>
+                    <th scope="col" class="text-center">Data Limite</th>
+                    <th scope="col" class="text-center">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in tarefas %}
+                <tr>
+                    <td class="text-center font-weight-bold">{{ i.id }}</td>
+                    
+                    <td>
+                        <strong>{{ i.titulo }}</strong>
+                    </td>
+                    
+                    <td class="text-muted small">
+                        {{ i.descricao|truncatechars:50 }}
+                    </td>
+                    
+                    <td class="text-center">
+                        {% if i.concluida %}
+                            <span class="badge badge-success p-2">
+                                <i class="fas fa-check"></i> Concluída
+                            </span>
+                        {% else %}
+                            <span class="badge badge-warning p-2">
+                                <i class="fas fa-clock"></i> Pendente
+                            </span>
+                        {% endif %}
+                    </td>
+                    
+                    <td class="text-center">
+                        {% if i.data_limite %}
+                            {{ i.data_limite|date:"d/m/Y" }}
+                        {% else %}
+                            <span class="text-muted">-</span>
+                        {% endif %}
+                    </td>
 
-        <table class="table table-bordered table-dark">
-    <thead>
-    <tr>
-      <th scope="col">id</th>
-      <th scope="col">titulo</th>
-      <th scope="col">descricao</th>
-      <th scope="col">status</th>
-      <th scope="col">data_limite</th>
-    </tr>
-    </thead>
-    <tbody>
-        {% for i in tarefas %}
-        <tr>
-            <td>{{ i.id }}</td>
-            <td>{{ i.titulo }}</td>
-            <td>{{ i.descricao}}</td>
-            <td>{{ i.concluida}}</td>
-           <td>{{ i.data_limite }}</td>
-        
-        </tr>
-        {% endfor %}
-    </tbody>
-</table>
-{% endblock  %}
+                    <td class="text-center">
+                        <a href="#" class="text-primary mx-1" title="Editar">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <a href="#" class="text-danger mx-1" title="Excluir">
+                            <i class="fas fa-trash-alt"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="6" class="text-center py-5">
+                        <h5 class="text-muted">Nenhuma tarefa encontrada!</h5>
+                        <p>Que tal criar uma nova tarefa agora?</p>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
