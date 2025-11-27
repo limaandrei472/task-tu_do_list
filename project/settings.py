@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-^d-pgwy)e6w&xfhpudxh4zc)@o_pr_0)$=e8se))(bt2nn9whg
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -121,3 +121,10 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Isso permite que o formulário funcione via Ngrok
+CSRF_TRUSTED_ORIGINS = [
+    'https://*.ngrok-free.app',
+    'https://*.ngrok-free.dev',
+    'https://overfraught-blushingly-gale.ngrok-free.dev'
+]

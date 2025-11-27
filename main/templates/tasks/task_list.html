@@ -6,7 +6,8 @@
         <h4 class="mb-0 text-primary">
             <i class="fas fa-list-ul"></i> Lista de Tarefas
         </h4>
-        <a href="#" class="btn btn-success btn-sm">
+        
+        <a href="{% url 'task_create' %}" class="btn btn-success btn-sm">
             <i class="fas fa-plus"></i> Nova Tarefa
         </a>
     </div>
@@ -57,13 +58,15 @@
                     </td>
 
                     <td class="text-center">
-                        <a href="#" class="text-primary mx-1" title="Editar">
+                        <a href="{% url 'task_update' i.id %}" class="text-primary mx-1" title="Editar">
                             <i class="fas fa-edit"></i>
                         </a>
-                        <a href="#" class="text-danger mx-1" title="Excluir">
+                        
+                        <a href="{% url 'task_delete' i.id %}" class="text-danger mx-1" title="Excluir" onclick="return confirm('Tem certeza que deseja apagar a tarefa: {{ i.titulo }}?');">
                             <i class="fas fa-trash-alt"></i>
                         </a>
-                    </td>
+                        
+                        </td>
                 </tr>
                 {% empty %}
                 <tr>

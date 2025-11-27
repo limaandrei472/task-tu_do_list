@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8 col-lg-6">
+        
+        <div class="card shadow-lg border-0 rounded-lg">
+            
+            <div class="card-header bg-primary text-white text-center py-4" 
+                 style="border-radius: 0.3rem 0.3rem 0 0; background: linear-gradient(45deg, #007bff, #0056b3);">
+                <h3 class="mb-0 font-weight-bold">
+                    {% if task %}
+                        <i class="fas fa-edit mr-2"></i> Editar Tarefa
+                    {% else %}
+                        <i class="fas fa-plus-circle mr-2"></i> Nova Tarefa
+                    {% endif %}
+                </h3>
+            </div>
+
+            <div class="card-body p-5 bg-white">
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="form-group mb-4">
+                        <label class="text-muted font-weight-bold text-uppercase small">Título da Tarefa</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-light border-right-0"><i class="fas fa-heading text-primary"></i></span>
+                            </div>
+                            <input type="text" name="titulo" class="form-control border-left-0" 
+                                   placeholder="Ex: Comprar ração" 
+                                   value="{{ task.titulo|default:'' }}" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label class="text-muted font-weight-bold text-uppercase small">Detalhes</label>
+                        <textarea name="descricao" class="form-control" rows="4" 
+                                  placeholder="Descreva o que precisa ser feito...">{{ task.descricao|default:'' }}</textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label class="text-muted font-weight-bold text-uppercase small">Data Limite</label>
+                            <input type="date" name="data_limite" class="form-control" 
+                                   value="{{ task.data_limite|date:'Y-m-d' }}">
+                        </div>
+
+                        <div class="form-group col-md-6 d-flex align-items-center justify-content-center">
+                            <div class="custom-control custom-switch mt-4">
+                                <input type="checkbox" name="concluida" class="custom-control-input" id="switchConcluida"
+                                       {% if task.concluida %}checked{% endif %}>
+                                <label class="custom-control-label font-weight-bold text-dark" for="switchConcluida">
+                                    Já foi concluída?
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'task_list' %}" class="btn btn-outline-secondary px-4 rounded-pill">
+                            <i class="fas fa-arrow-left"></i> Voltar
+                        </a>
+                        <button type="submit" class="btn btn-primary px-5 rounded-pill shadow-sm font-weight-bold">
+                            <i class="fas fa-save"></i> Salvar Tarefa
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
